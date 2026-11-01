@@ -1,5 +1,8 @@
 # Saved Links Manager
 
+<p align="center"><img src="docs/screenshots/overview.jpg" alt="Saved Links Manager interface preview" width="900"></p>
+<p align="center"><a href="https://saved-links-manager.tentypcic.chatgpt.site">Open in Sites</a> · <a href="https://github.com/tentypcic/saved-links-manager/issues">Report Bug</a></p>
+
 A lightweight, single-page bookmark manager built with plain HTML, CSS and JavaScript. No build step, account or runtime dependencies.
 
 [Open the app](https://tentypcic.github.io/saved-links-manager/) · [Report an issue](https://github.com/tentypcic/saved-links-manager/issues)
