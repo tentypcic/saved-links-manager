@@ -1,28 +1,73 @@
-# Saved Links Manager 2.0
+<h2 align="center">Saved Links Manager 2.0</h2>
 
-[Open on GitHub Pages](https://tentypcic.github.io/saved-links-manager/) · [Sites](https://saved-links-manager.tentypcic.chatgpt.site) · [Report an issue](https://github.com/tentypcic/saved-links-manager/issues)
+<p align="center">
+  <img src="docs/screenshots/overview.jpg" alt="Saved Links Manager showing nine bookmarks, pinned links, categories and tags in grid view" width="900">
+</p>
+<p align="center">
+  Built with <strong>HTML, CSS and JavaScript</strong>.
+  <br />
+  <a href="https://tentypcic.github.io/saved-links-manager/">View demo</a>
+  ·
+  <a href="https://saved-links-manager.tentypcic.chatgpt.site">Open in Sites</a>
+  ·
+  <a href="https://github.com/tentypcic/saved-links-manager/issues">Report Bug</a>
+</p>
 
-A browser-local bookmark library. Plain HTML, CSS and JavaScript with no build step.
+## 🧠 About The Project
 
-- Search titles, notes, tags, categories and addresses with Ctrl/Cmd + K. Use the up/down arrows and Enter to open a result.
-- Organize links with categories, tags, favorites and pins. Select multiple items to move, trash, restore or permanently delete them.
-- Choose grid, list or compact mode. In Custom order, drag within a pin group or use the move buttons in the link menu.
-- Choose Polish or English and light or dark mode. Google website icons are optional and off by default. Enabling them sends the hostname to Google.
-- Use Settings for full JSON backups and Netscape bookmark HTML import/export. Nested bookmark folders are flattened to their immediate category. HTML omits trash, tags, notes and usage statistics. Only HTTP(S) addresses are supported.
-- Merge skips matching URLs including those in trash. Replace requires confirmation and saves the previous library as a local recovery copy.
+**Saved Links Manager** keeps your bookmarks, tags and notes in one searchable library. Pin the tools you use every day, group documentation by project and find a page even when you only remember part of its address.
 
-## Storage
+The app runs in your browser without an account or a backend. The screenshot shows a sample collection. Your own library starts empty unless you already have links saved in this browser.
 
-Data stays in localStorage for the current browser profile and origin. There is no account, cloud sync or offline service worker. Clearing site data removes local copies. Keep a downloaded JSON backup, especially before importing a large library. The browser quota may be lower than the import limits of 10,000 links and 20 MB.
+## 🛠 Features
 
-The old links key is read until the first successful v2 write. Its original content remains available in Settings. Earlier JSON arrays and version 1 backups are supported. Links without historical dates keep unknown dates. The new library key is saved-links-manager:v2. Old tabs should be refreshed before editing. Unreadable data can be downloaded from Settings before an explicit replacement.
+- Organize links by category, add multiple tags and mark favorites.
+- Switch between grid, list and compact views in English or Polish, with light and dark themes.
+- Sort by title, date added, visit count or last visit. Choose **Custom order** to drag links within the pinned or unpinned group.
+- Search titles, addresses, notes, categories and tags, including Polish words typed without accents.
+- Move several links at once, send them to Trash or restore them later.
+- Import browser bookmarks and export a complete JSON backup.
 
-## Development
+## 🚀 How To Use
 
-Serve this directory with a static HTTP server. Run node --test tests/*.test.cjs with Node 22 or later. core.js implements validation, persistence and export. app.js handles interactions and bookmark HTML parsing.
+1. [Open the app](https://tentypcic.github.io/saved-links-manager/) and choose **Add link**.
+2. Paste a URL. Keep the suggested domain name or enter a title, then add a category, tags or a note.
+3. Press **Ctrl + K** or **Cmd + K** to search. Use **↑** and **↓** to select a result and **Enter** to open it.
 
-## License
+## 💾 Data and Recovery
 
-MIT
+Open **Settings** to import or export your library.
 
-For the optional browser smoke test, install Python Playwright and its Chromium browser, serve the repository at http://127.0.0.1:8111 and run python tests/browser.py.
+| Format | What it keeps |
+| --- | --- |
+| JSON | All links, categories, tags, notes, pins, favorites, usage history and Trash |
+| Bookmarks HTML | Active links, titles and categories. Nested folders become individual categories. |
+
+**Merge** skips matching URLs, including links in Trash. **Replace** asks for confirmation and saves the previous library as a local recovery copy. Older JSON arrays and version 1 backups are supported.
+
+Your library stays in the current browser profile and site origin. GitHub Pages and Sites have separate libraries. Clearing site data removes local copies, so keep a downloaded JSON backup. Optional Google icons share website hostnames with Google and are disabled by default.
+
+## 💻 Run Locally
+
+```sh
+git clone https://github.com/tentypcic/saved-links-manager.git
+cd saved-links-manager
+python -m http.server 8111
+```
+
+Open [localhost:8111](http://localhost:8111/). No build step is required.
+
+<details>
+<summary>Tests and storage details</summary>
+
+Run `node --test tests/*.test.cjs` with Node.js 22 or later. For the browser smoke test, install Python Playwright and its Chromium browser, start the local server above and run `python tests/browser.py`.
+
+Version 2 reads the original `links` key until the first successful write to `saved-links-manager:v2`. The original list remains available in Settings. Refresh older tabs before editing. If the library cannot be read, download the original data before replacing it.
+
+Imports support HTTP and HTTPS addresses, up to 10,000 links and 20 MB per file. Browser storage limits may be lower.
+
+</details>
+
+## 🧑‍💻 Author
+
+Created by [tentypcic](https://github.com/tentypcic). Licensed under the [MIT License](LICENSE).
